@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desbloqueio de Saldo - R$ 1.000,00</title>
+    <style>
+        /* CONFIGURAÇÕES VISUAIS */
+        :root {
+            --primary: #00ff88;
+            --bg-dark: #0a0a0a;
+            --card-bg: #151515;
+            --text-main: #ffffff;
+            --accent: #ff0055;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 136, 0.1);
+            text-align: center;
+            border: 1px solid #333;
+        }
+
+        /* HEADLINE DE VALOR */
+        .headline {
+            background: linear-gradient(90deg, #00ff88, #00bd68);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0;
+            text-transform: uppercase;
+        }
+
+        .valor-ganho {
+            font-size: 3rem;
+            color: var(--primary);
+            text-shadow: 0 0 15px rgba(0, 255, 136, 0.4);
+            display: block;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.1rem;
+            color: #ccc;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* CONTADOR */
+        .status-box {
+            background: #222;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #444;
+        }
+
+        #contador {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* LISTA DE TAREFAS */
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .btn-task {
+            display: block;
+            background: #252525;
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 1rem;
+            transition: 0.3s;
+            border: 1px solid #333;
+            cursor: pointer;
+        }
+
+        .btn-task:hover {
+            border-color: var(--primary);
+            background: #2a2a2a;
+        }
+
+        /* CLASSE DE TAREFA CONCLUÍDA */
+        .completed {
+            background: rgba(0, 255, 136, 0.1) !important;
+            border-color: var(--primary) !important;
+            color: var(--primary) !important;
+            pointer-events: none;
+            position: relative;
+        }
+
+        .completed::after {
+            content: '✓';
+            position: absolute;
+            right: 20px;
+        }
+
+        /* BOTÃO DE SAQUE FINAL */
+        #btn-saque {
+            display: none; /* Oculto inicialmente */
+            width: 100%;
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            cursor: pointer;
+            margin-top: 30px;
+            text-transform: uppercase;
+            box-shadow: 0 5px 20px rgba(0, 255, 136, 0.4);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @media (max-width: 480px) {
+            .headline { font-size: 1.8rem; }
+            .valor-ganho { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <p class="headline">Valor a ser ganho:</p>
+    <span class="valor-ganho">R$ 1.000,00</span>
+    
+    <h2>Complete as tarefas para desbloquear o saque</h2>
+
+    <div class="status-box">
+        Progresso: <span id="contador">0</span> / 5 Concluídas
+    </div>
+
+    <div class="task-list">
+        <a href="https://www.win5581.com/?id=222200328" target="_blank" class="btn-task" onclick="checkTask(this)">
+            1. Se cadastrar
+        </a>
+
+        <a href="https://www.win5573.com" target="_blank" class="btn-task" onclick="checkTask(this)">
+            2. Depositar 50 reais
+        </a>
+
+        <a href="https://www.win5573.com" target="_blank" class="btn-task" onclick="checkTask(this)">
+            3. Apostar 500 reais
+        </a>
+
+        <a href="https://wa.me/5589981421800" target="_blank" class="btn-task" onclick="checkTask(this)">
+            4. Mandar o print
+        </a>
+
+        <a href="https://wa.me/5589981421800" target="_blank" class="btn-task" onclick="checkTask(this)">
+            5. Mandar chave Pix
+        </a>
+    </div>
+
+    <button id="btn-saque" onclick="solicitarSaque()">Desbloquear Saque</button>
+</div>
+
+<script>
+    let tarefasConcluidas = 0;
+    const totalTarefas = 5;
+
+    function checkTask(element) {
+        // Verifica se a tarefa já não foi marcada como concluída antes
+        if (!element.classList.contains('completed')) {
+            element.classList.add('completed');
+            tarefasConcluidas++;
+            
+            // Atualiza contador visual
+            document.getElementById('contador').innerText = tarefasConcluidas;
+
+            // Se atingir o total, libera o botão de saque
+            if (tarefasConcluidas === totalTarefas) {
+                const btnSaque = document.getElementById('btn-saque');
+                btnSaque.style.display = 'block';
+                btnSaque.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    }
+
+    function solicitarSaque() {
+        alert("Sua solicitação de saque de R$ 1.000,00 foi recebida! Aguarde o processamento.");
+        // Opcional: Redirecionar após o saque
+        // window.location.href = "https://seu-link-de-sucesso.com";
+    }
+</script>
+
+</body>
+</html>
